@@ -1,0 +1,1289 @@
+﻿
+/* =========================================
+   RINKU METHOD
+   PUBLIC CLIENT TRANSFORMATIONS
+========================================= */
+
+.client-transform-section {
+    --ct-primary: #ff6835;
+    --ct-background: #101110;
+    --ct-surface: #181a18;
+    --ct-border: #303330;
+    --ct-muted: #969b95;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 110px 0;
+    background: var(--ct-background);
+    color: #ffffff;
+}
+
+.client-transform-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 6%;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.client-transform-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.client-transform-number {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+    .client-transform-number > span {
+        color: var(--ct-primary);
+    }
+
+.client-transform-header-line {
+    width: 38px;
+    height: 1px;
+    background: var(--ct-primary);
+}
+
+.client-transform-caption {
+    color: var(--ct-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.client-transform-intro {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+    gap: 50px;
+    margin: 65px 0 55px;
+}
+
+.client-transform-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: var(--ct-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+    .client-transform-eyebrow > span {
+        width: 8px;
+        height: 8px;
+        background: var(--ct-primary);
+        border-radius: 50%;
+        box-shadow: 0 0 18px rgba(255, 104, 53, .4);
+    }
+
+.client-transform-title {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(55px, 7vw, 110px);
+    font-weight: 800;
+    line-height: .92;
+    letter-spacing: -1px;
+    color: #ffffff;
+}
+
+    .client-transform-title > span {
+        color: var(--ct-primary);
+    }
+
+.client-transform-description {
+    max-width: 400px;
+    padding-bottom: 5px;
+}
+
+    .client-transform-description p {
+        margin: 0 0 25px;
+        color: #b0b4ae;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .client-transform-description > span {
+        display: block;
+        padding-left: 16px;
+        border-left: 2px solid var(--ct-primary);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+/* =========================================
+   TRANSFORMATION GRID
+========================================= */
+
+.client-transform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.client-transform-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--ct-surface);
+    border: 1px solid var(--ct-border);
+    transition: border-color .4s ease, box-shadow .4s ease;
+}
+
+    .client-transform-card:hover {
+        border-color: var(--ct-primary);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+    }
+
+/* =========================================
+   BEFORE AND AFTER PHOTOS
+========================================= */
+
+.client-transform-images {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    background: var(--ct-primary);
+}
+
+.client-transform-photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #242624;
+}
+
+    .client-transform-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+.client-transform-card:hover
+.client-transform-photo img {
+    transform: scale(1.035);
+}
+
+.client-transform-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient( 180deg, rgba(0, 0, 0, .4) 0%, transparent 25%, transparent 65%, rgba(0, 0, 0, .8) 100% );
+}
+
+/* =========================================
+   IMAGE LABELS
+========================================= */
+
+.client-transform-tag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 9px 15px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+    .client-transform-tag.before {
+        background: rgba(16, 17, 16, .85);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, .2);
+        backdrop-filter: blur(8px);
+    }
+
+    .client-transform-tag.after {
+        background: var(--ct-primary);
+        color: #ffffff;
+    }
+
+.client-transform-year {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    z-index: 2;
+    color: #ffffff;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* =========================================
+   CENTER ARROW
+========================================= */
+
+.client-transform-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 3px solid var(--ct-background);
+    border-radius: 50%;
+    background: var(--ct-primary);
+    color: #ffffff;
+    font-size: 19px;
+    transition: box-shadow .3s ease;
+}
+
+.client-transform-card:hover
+.client-transform-arrow {
+    box-shadow: 0 0 25px rgba(255, 104, 53, .4);
+}
+
+/* =========================================
+   CARD INFORMATION
+========================================= */
+
+.client-transform-info {
+    padding: 26px;
+}
+
+.client-transform-record {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+    .client-transform-record > span {
+        color: var(--ct-primary);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .client-transform-record i {
+        color: var(--ct-primary);
+        font-size: 18px;
+        transition: transform .3s ease;
+    }
+
+.client-transform-card:hover
+.client-transform-record i {
+    transform: translate(3px, -3px);
+}
+
+.client-transform-info h3 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(25px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.client-transform-period {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c3c7c1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .client-transform-period > div {
+        width: 35px;
+        height: 1px;
+        background: var(--ct-primary);
+    }
+
+.client-transform-card-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ct-border);
+    color: var(--ct-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.client-transform-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 65px;
+    padding: 45px;
+    overflow: hidden;
+    border: 1px solid var(--ct-border);
+    border-left: 3px solid var(--ct-primary);
+    background: linear-gradient( 120deg, #1c201c, #141614 );
+}
+
+.client-transform-cta-content > span {
+    color: var(--ct-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.client-transform-cta h3 {
+    margin: 15px 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 800;
+    line-height: .95;
+}
+
+    .client-transform-cta h3 > span {
+        color: var(--ct-primary);
+    }
+
+.client-transform-cta p {
+    margin: 0;
+    color: var(--ct-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.client-transform-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 28px;
+    background: var(--ct-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+    .client-transform-button:hover {
+        background: #e85828;
+        color: #ffffff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 35px rgba(255, 104, 53, .2);
+    }
+
+    .client-transform-button i {
+        transition: transform .3s ease;
+    }
+
+    .client-transform-button:hover i {
+        transform: translate(3px, -3px);
+    }
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.client-transform-empty {
+    padding: 70px 25px;
+    border: 1px dashed var(--ct-border);
+    text-align: center;
+}
+
+    .client-transform-empty i {
+        display: block;
+        margin-bottom: 20px;
+        color: var(--ct-primary);
+        font-size: 40px;
+    }
+
+    .client-transform-empty h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .client-transform-empty p {
+        color: var(--ct-muted);
+        font-size: 14px;
+    }
+
+/* =========================================
+   DECORATIVE WATERMARK
+========================================= */
+
+.client-transform-watermark {
+    position: absolute;
+    bottom: -65px;
+    right: -30px;
+    z-index: -1;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(150px, 25vw, 400px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -8px;
+    color: rgba(255, 255, 255, .025);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
+
+.client-transform-section.transform-animation-ready
+.transform-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .85s ease, transform .85s cubic-bezier(.2, .7, .2, 1);
+}
+
+    .client-transform-section.transform-animation-ready
+    .transform-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.client-transform-grid
+.transform-reveal:nth-child(even) {
+    transition-delay: .12s;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    .client-transform-section {
+        padding: 80px 0;
+    }
+
+    .client-transform-intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .client-transform-description {
+        max-width: 600px;
+    }
+
+    .client-transform-grid {
+        gap: 18px;
+    }
+
+    .client-transform-info {
+        padding: 20px;
+    }
+
+    .client-transform-cta {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .client-transform-section {
+        padding: 65px 0;
+    }
+
+    .client-transform-container {
+        padding: 0 20px;
+    }
+
+    .client-transform-header {
+        align-items: flex-start;
+    }
+
+    .client-transform-number {
+        gap: 8px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .client-transform-header-line {
+        width: 20px;
+    }
+
+    .client-transform-caption {
+        display: none;
+    }
+
+    .client-transform-intro {
+        margin: 40px 0;
+    }
+
+    .client-transform-title {
+        font-size: clamp(50px, 11vw, 80px);
+    }
+
+    .client-transform-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .client-transform-tag {
+        top: 10px;
+        left: 10px;
+        padding: 7px 10px;
+        font-size: 9px;
+    }
+
+    .client-transform-year {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .client-transform-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .client-transform-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        margin-top: 40px;
+        padding: 25px;
+    }
+
+    .client-transform-button {
+        width: 100%;
+    }
+
+    .client-transform-watermark {
+        bottom: -20px;
+        right: -10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .client-transform-section.transform-animation-ready
+    .transform-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .client-transform-section *,
+    .client-transform-section *::before,
+    .client-transform-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   CLIENT TRANSFORMATION CAROUSEL
+========================================= */
+
+.client-transform-carousel {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+}
+
+/* =========================================
+   CAROUSEL HEADER
+========================================= */
+
+.transform-carousel-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.transform-carousel-heading > span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ct-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.transform-carousel-heading h3 {
+    margin: 0 0 8px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.transform-carousel-heading p {
+    margin: 0;
+    color: var(--ct-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PREVIOUS AND NEXT BUTTONS
+========================================= */
+
+.transform-carousel-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.transform-nav-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 1px solid #3a3d39;
+    background: #191b19;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+    .transform-nav-button:hover:not(:disabled) {
+        background: var(--ct-primary);
+        border-color: var(--ct-primary);
+        color: #ffffff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 104, 53, .2);
+    }
+
+    .transform-nav-button:active:not(:disabled) {
+        transform: scale(.95);
+    }
+
+    .transform-nav-button:disabled {
+        opacity: .3;
+        cursor: not-allowed;
+    }
+
+    .transform-nav-button:focus-visible {
+        outline: 2px solid var(--ct-primary);
+        outline-offset: 4px;
+    }
+
+/* =========================================
+   HORIZONTAL CAROUSEL TRACK
+========================================= */
+
+.client-transform-carousel .client-transform-grid {
+    --carousel-gap: 28px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--carousel-gap);
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+}
+
+    .client-transform-carousel
+    .client-transform-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+/* =========================================
+   TWO CARDS ON DESKTOP
+========================================= */
+
+.client-transform-carousel .client-transform-card {
+    flex: 0 0 calc( (100% - var(--carousel-gap)) / 2 );
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    user-select: none;
+}
+
+.client-transform-carousel
+.client-transform-photo img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* =========================================
+   CAROUSEL FOOTER
+========================================= */
+
+.transform-carousel-footer {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 25px;
+    padding: 20px 0;
+    border-top: 1px solid var(--ct-border);
+}
+
+/* =========================================
+   SLIDE COUNTER
+========================================= */
+
+.transform-carousel-counter {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ct-muted);
+}
+
+#transformCurrent {
+    color: var(--ct-primary);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.transform-progress-track {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    background: #343734;
+}
+
+.transform-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--ct-primary);
+    transition: width .25s ease;
+}
+
+/* =========================================
+   SLIDE HINT
+========================================= */
+
+.transform-carousel-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ct-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+    .transform-carousel-hint i {
+        color: var(--ct-primary);
+        font-size: 16px;
+    }
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .client-transform-carousel
+    .client-transform-grid {
+        --carousel-gap: 18px;
+    }
+
+    .transform-nav-button {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   MOBILE - ONE CARD PER SLIDE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .client-transform-carousel
+    .client-transform-grid {
+        --carousel-gap: 15px;
+    }
+
+    .client-transform-carousel
+    .client-transform-card {
+        flex: 0 0 100%;
+    }
+
+    .transform-carousel-header {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .transform-carousel-heading h3 {
+        font-size: 25px;
+    }
+
+    .transform-carousel-heading p {
+        font-size: 11px;
+    }
+
+    .transform-carousel-navigation {
+        gap: 6px;
+    }
+
+    .transform-nav-button {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .transform-carousel-footer {
+        gap: 14px;
+        margin-top: 15px;
+    }
+
+    .transform-carousel-hint {
+        display: none;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .client-transform-carousel
+    .client-transform-grid {
+        scroll-behavior: auto;
+    }
+
+    .transform-nav-button,
+    .transform-progress-fill {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================
+   COMPACT CLIENT TRANSFORMATION CAROUSEL
+   THREE CARDS ON DESKTOP
+========================================= */
+
+#transformTrack {
+    --carousel-gap: 20px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--carousel-gap);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    box-sizing: border-box;
+    padding-bottom: 10px;
+}
+
+    #transformTrack::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* =========================================
+   THREE TRANSFORMATION CARDS
+========================================= */
+
+    #transformTrack > .client-transform-card {
+        flex: 0 0 calc((100% - var(--carousel-gap) * 2) / 3);
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        border-radius: 8px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        transition: border-color .3s ease, box-shadow .3s ease;
+    }
+
+        #transformTrack > .client-transform-card:hover {
+            border-color: var(--ct-primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+        }
+
+/* =========================================
+   SMALLER BEFORE AND AFTER IMAGES
+========================================= */
+
+.client-transform-carousel .client-transform-images {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.client-transform-carousel .client-transform-photo {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: #242624;
+}
+
+    .client-transform-carousel .client-transform-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transition: transform .5s ease;
+    }
+
+.client-transform-carousel .client-transform-card:hover
+.client-transform-photo img {
+    transform: scale(1.025);
+}
+
+/* =========================================
+   SMALLER BEFORE AND AFTER LABELS
+========================================= */
+
+.client-transform-carousel .client-transform-tag {
+    top: 10px;
+    left: 10px;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 3px;
+}
+
+/* =========================================
+   SMALLER YEAR LABELS
+========================================= */
+
+.client-transform-carousel .client-transform-year {
+    bottom: 12px;
+    left: 12px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* =========================================
+   SMALLER CENTER ARROW
+========================================= */
+
+.client-transform-carousel .client-transform-arrow {
+    width: 34px;
+    height: 34px;
+    border-width: 2px;
+    font-size: 14px;
+}
+
+/* =========================================
+   COMPACT CARD INFORMATION
+========================================= */
+
+.client-transform-carousel .client-transform-info {
+    padding: 18px;
+}
+
+.client-transform-carousel .client-transform-record {
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+    .client-transform-carousel .client-transform-record > span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .client-transform-carousel .client-transform-record i {
+        font-size: 14px;
+    }
+
+.client-transform-carousel .client-transform-info h3 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* =========================================
+   TRANSFORMATION PERIOD
+========================================= */
+
+.client-transform-carousel .client-transform-period {
+    gap: 10px;
+    font-size: 12px;
+}
+
+    .client-transform-carousel .client-transform-period > div {
+        width: 25px;
+    }
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.client-transform-carousel .client-transform-card-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 9px;
+    letter-spacing: .8px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   SMALLER CAROUSEL HEADER
+========================================= */
+
+.transform-carousel-header {
+    margin-bottom: 20px;
+}
+
+.transform-carousel-heading h3 {
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+/* =========================================
+   COMPACT NAVIGATION BUTTONS
+========================================= */
+
+.transform-carousel-navigation {
+    position: relative;
+    z-index: 10;
+    gap: 8px;
+}
+
+.transform-nav-button {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+    border-radius: 5px;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+    .transform-nav-button:disabled {
+        opacity: .3;
+        cursor: not-allowed;
+    }
+
+/* =========================================
+   COMPACT CAROUSEL FOOTER
+========================================= */
+
+.transform-carousel-footer {
+    gap: 18px;
+    margin-top: 18px;
+    padding: 15px 0;
+}
+
+.transform-carousel-counter {
+    font-size: 16px;
+}
+
+#transformCurrent {
+    font-size: 24px;
+}
+
+.transform-carousel-hint {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   TABLET - TWO TRANSFORMATION CARDS
+========================================= */
+
+@media (max-width: 991px) {
+
+    #transformTrack {
+        --carousel-gap: 16px;
+    }
+
+        #transformTrack > .client-transform-card {
+            flex: 0 0 calc((100% - var(--carousel-gap)) / 2);
+        }
+
+    .client-transform-carousel .client-transform-photo {
+        height: 220px;
+    }
+
+    .client-transform-carousel .client-transform-info {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+   MOBILE - ONE TRANSFORMATION CARD
+========================================= */
+
+@media (max-width: 767px) {
+
+    #transformTrack {
+        --carousel-gap: 15px;
+    }
+
+        #transformTrack > .client-transform-card {
+            flex: 0 0 100%;
+        }
+
+    .client-transform-carousel .client-transform-photo {
+        height: 220px;
+    }
+
+    .client-transform-carousel .client-transform-info {
+        padding: 16px;
+    }
+
+    .client-transform-carousel .client-transform-year {
+        font-size: 26px;
+    }
+
+    .client-transform-carousel .client-transform-info h3 {
+        font-size: 25px;
+    }
+
+    .transform-nav-button {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .transform-carousel-footer {
+        gap: 12px;
+    }
+
+    .transform-carousel-hint {
+        display: none;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #transformTrack {
+        scroll-behavior: auto;
+    }
+
+    .client-transform-carousel .client-transform-card,
+    .client-transform-carousel .client-transform-photo img,
+    .transform-nav-button {
+        transition: none;
+    }
+
+        .client-transform-carousel .client-transform-card:hover
+        .client-transform-photo img {
+            transform: none;
+        }
+}
+
+
+
+/* =========================================
+   RINKU METHOD - PREMIUM RED THEME
+========================================= */
+
+.client-transform-section {
+    --ct-primary: #e71928;
+}
+
+/* EYEBROW GLOW */
+
+.client-transform-eyebrow > span {
+    background: var(--ct-primary);
+    box-shadow: 0 0 18px rgba(231, 25, 40, .4);
+}
+
+/* CARD HOVER */
+
+.client-transform-card:hover {
+    border-color: var(--ct-primary);
+    box-shadow: 0 10px 30px rgba(231, 25, 40, .12);
+}
+
+    /* CENTER COMPARISON ARROW */
+
+    .client-transform-card:hover
+    .client-transform-arrow {
+        box-shadow: 0 0 25px rgba(231, 25, 40, .4);
+    }
+
+/* NAVIGATION BUTTON HOVER */
+
+.transform-nav-button:hover:not(:disabled) {
+    background: var(--ct-primary);
+    border-color: var(--ct-primary);
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(231, 25, 40, .25);
+}
+
+/* CALL TO ACTION BUTTON */
+
+.client-transform-button {
+    background: var(--ct-primary);
+    color: #ffffff;
+}
+
+    .client-transform-button:hover {
+        background: #c91421;
+        color: #ffffff;
+        box-shadow: 0 10px 35px rgba(231, 25, 40, .25);
+    }
+
+/* CAROUSEL PROGRESS BAR */
+
+.transform-progress-fill {
+    background: var(--ct-primary);
+}
+
+/* AFTER IMAGE LABEL */
+
+.client-transform-tag.after {
+    background: var(--ct-primary);
+    color: #ffffff;
+}
